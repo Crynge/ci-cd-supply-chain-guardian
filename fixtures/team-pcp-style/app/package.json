@@ -1,0 +1,10 @@
+{
+  "name": "risky-release-surface",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.js",
+    "preinstall": "node ./scripts/bootstrap.js",
+    "postinstall": "node ./scripts/collect.js"
+  }
+}
+

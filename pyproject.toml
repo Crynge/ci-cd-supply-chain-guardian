@@ -1,0 +1,10 @@
+[project]
+name = "ci-cd-supply-chain-guardian"
+version = "0.1.0"
+description = "Scanner, API, and dashboard for defending GitHub Actions and package supply chains."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "apps/api"]
+testpaths = ["tests"]
+

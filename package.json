@@ -1,0 +1,13 @@
+{
+  "name": "ci-cd-supply-chain-guardian",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Advanced GitHub Actions and package supply-chain defense platform for the May 2026 CI/CD compromise wave.",
+  "scripts": {
+    "install:web": "npm install --prefix apps/web",
+    "reports:generate": "python tools/generate_reports.py",
+    "typecheck": "npm run typecheck --prefix apps/web",
+    "build:web": "npm run build --prefix apps/web",
+    "audit": "npm run reports:generate && python -m pytest tests -q && npm run typecheck && npm run build:web"
+  }
+}

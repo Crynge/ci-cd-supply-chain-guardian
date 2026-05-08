@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>team-pcp-style · CI/CD Supply Chain Guardian</title>
+    <style>
+      :root {
+        --bg: #0b1116;
+        --panel: #101922;
+        --panel-2: #172330;
+        --text: #edf2f7;
+        --muted: #97a6b5;
+        --accent: #55e7c5;
+        --danger: #ff7a7a;
+        --warning: #ffbb66;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(85, 231, 197, 0.14), transparent 22%),
+          radial-gradient(circle at top right, rgba(255, 122, 122, 0.12), transparent 18%),
+          var(--bg);
+        color: var(--text);
+      }
+      .shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 56px 24px 72px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+      .panel {
+        background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 26px;
+        padding: 24px;
+        box-shadow: 0 24px 80px rgba(0,0,0,0.32);
+      }
+      h1, h2 {
+        margin: 0 0 10px;
+      }
+      .eyebrow {
+        color: var(--accent);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-size: 12px;
+        margin-bottom: 12px;
+      }
+      .score {
+        font-size: 64px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .risk-pill {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 14px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 122, 122, 0.1);
+        border: 1px solid rgba(255, 122, 122, 0.22);
+        color: #ffd4d4;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .metric {
+        background: var(--panel);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 22px;
+        padding: 18px;
+      }
+      .metric strong {
+        display: block;
+        font-size: 28px;
+        margin-top: 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td, th {
+        text-align: left;
+        padding: 14px 12px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        vertical-align: top;
+      }
+      th {
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      a { color: var(--accent); }
+      ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      @media (max-width: 980px) {
+        .hero, .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <article class="panel">
+          <div class="eyebrow">Repository Assessment</div>
+          <h1>team-pcp-style</h1>
+          <p style="color: var(--muted); line-height: 1.7;">team-pcp-style contains 11 findings across 1 workflows and 2 package surfaces. The current risk posture is critical.</p>
+          <div class="score">100</div>
+          <div class="risk-pill">Risk posture · CRITICAL</div>
+        </article>
+        <aside class="panel">
+          <div class="eyebrow">Current Thesis</div>
+          <p style="color: var(--muted); line-height: 1.7;">The hardest current GitHub and coding-world problem is no longer just vulnerable code. It is the compromise of the build-and-release path itself: mutable Actions tags, over-permissioned workflows, stolen registry tokens, malicious preinstall hooks, and poisoned releases propagating through npm, PyPI, Docker, and downstream CI.</p>
+        </aside>
+      </section>
+      <section class="grid">
+        <article class="metric"><div>Findings</div><strong>11</strong></article>
+        <article class="metric"><div>Workflow files</div><strong>1</strong></article>
+        <article class="metric"><div>Secret refs</div><strong>1</strong></article>
+        <article class="metric"><div>Publish flows</div><strong>1</strong></article>
+      </section>
+      <section class="panel" style="margin-bottom: 24px;">
+        <div class="eyebrow">Attack Paths</div>
+        <ul><li>Untrusted pull request code can enter a job with write-capable GITHUB_TOKEN permissions, enabling repository and release tampering.</li><li>Mutable third-party actions can be silently repointed to malicious commits and then inherit release credentials during publish jobs.</li><li>Install-time hooks can execute before application code, turning developer machines and CI runners into secret-harvesting pivot points.</li><li>Long-lived registry secrets in workflows create a reuse path for attackers to republish poisoned packages after one successful compromise.</li></ul>
+      </section>
+      <section class="panel" style="margin-bottom: 24px;">
+        <div class="eyebrow">Findings</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Severity</th>
+              <th>Rule</th>
+              <th>Title</th>
+              <th>File</th>
+              <th>Why it matters</th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr>
+          <td>CRITICAL</td>
+          <td>PK001</td>
+          <td>preinstall hook present in package.json</td>
+          <td>app/package.json</td>
+          <td>`preinstall` executes during package installation and is a common malware launch point in npm compromises.</td>
+        </tr>
+        
+        <tr>
+          <td>CRITICAL</td>
+          <td>PK001</td>
+          <td>postinstall hook present in package.json</td>
+          <td>app/package.json</td>
+          <td>`postinstall` executes during package installation and is a common malware launch point in npm compromises.</td>
+        </tr>
+        
+        <tr>
+          <td>CRITICAL</td>
+          <td>GH009</td>
+          <td>Untrusted event data reaches shell execution in `build-and-publish`</td>
+          <td>.github/workflows/release.yml#job=build-and-publish:step=3</td>
+          <td>User-controlled event fields are interpolated into a shell command, which is a classic GitHub Actions injection path.</td>
+        </tr>
+        
+        <tr>
+          <td>CRITICAL</td>
+          <td>GH007</td>
+          <td>Long-lived publish credential path in `build-and-publish`</td>
+          <td>.github/workflows/release.yml#job=build-and-publish:step=5</td>
+          <td>This publish lane appears to rely on stored tokens or passwords rather than short-lived federated identity.</td>
+        </tr>
+        
+        <tr>
+          <td>CRITICAL</td>
+          <td>GH002</td>
+          <td>pull_request_target exposed to CI execution</td>
+          <td>.github/workflows/release.yml</td>
+          <td>This workflow runs in the security context of the base repository while processing untrusted pull request input.</td>
+        </tr>
+        
+        <tr>
+          <td>HIGH</td>
+          <td>GH010</td>
+          <td>Remote script bootstrap detected in `build-and-publish`</td>
+          <td>.github/workflows/release.yml#job=build-and-publish:step=4</td>
+          <td>Directly piping remote content into a shell collapses provenance, reviewability, and policy control.</td>
+        </tr>
+        
+        <tr>
+          <td>HIGH</td>
+          <td>GH003</td>
+          <td>Job `build-and-publish` uses write-all token permissions</td>
+          <td>.github/workflows/release.yml</td>
+          <td>A write-all token dramatically increases the blast radius of any step compromise.</td>
+        </tr>
+        
+        <tr>
+          <td>HIGH</td>
+          <td>GH001</td>
+          <td>Action reference in `build-and-publish` is mutable</td>
+          <td>.github/workflows/release.yml#job=build-and-publish:step=1</td>
+          <td>`actions/checkout@v4` is pinned to a tag or branch rather than a full commit SHA.</td>
+        </tr>
+        
+        <tr>
+          <td>HIGH</td>
+          <td>GH001</td>
+          <td>Action reference in `build-and-publish` is mutable</td>
+          <td>.github/workflows/release.yml#job=build-and-publish:step=2</td>
+          <td>`aquasecurity/trivy-action@0.28.0` is pinned to a tag or branch rather than a full commit SHA.</td>
+        </tr>
+        
+        <tr>
+          <td>MEDIUM</td>
+          <td>PK003</td>
+          <td>Docker base image is tag pinned only</td>
+          <td>Dockerfile</td>
+          <td>Tag-only base images can drift over time and make builds non-reproducible.</td>
+        </tr>
+        
+        <tr>
+          <td>MEDIUM</td>
+          <td>GH004</td>
+          <td>`actions/checkout` keeps credentials in `build-and-publish`</td>
+          <td>.github/workflows/release.yml#job=build-and-publish:step=1</td>
+          <td>Persisted credentials can be reused by later compromised steps to push commits or modify tags.</td>
+        </tr>
+        </tbody>
+        </table>
+      </section>
+      <section class="panel">
+        <div class="eyebrow">Sources</div>
+        <ul><li><a href="https://github.blog/news-insights/product-news/whats-coming-to-our-github-actions-2026-security-roadmap/">GitHub Actions 2026 security roadmap</a> — GitHub highlights deterministic workflow dependencies, policy-driven execution, and CI/CD observability as urgent needs.</li><li><a href="https://github.blog/security/supply-chain-security/securing-the-open-source-supply-chain-across-github/">Securing the open source supply chain across GitHub</a> — GitHub states many current attacks start by compromising GitHub Actions workflows and exfiltrating secrets.</li><li><a href="https://www.microsoft.com/en-us/security/blog/2026/03/24/detecting-investigating-defending-against-trivy-supply-chain-compromise/">Microsoft guidance on the Trivy supply-chain compromise</a> — Describes force-pushed Action tags, malicious releases, secret theft, and downstream propagation through CI/CD.</li><li><a href="https://www.stepsecurity.io/blog">StepSecurity April 2026 threat series</a> — Tracks repeated GitHub Actions and package compromises, including Bitwarden CLI, elementary-data, and Lightning.</li><li><a href="https://www.theregister.com/security/2026/05/01/ongoing-supply-chain-attacks-worm-into-sap-npm-packages/5228837">The Register on the Mini Shai-Hulud wave</a> — Shows the campaign expanding into SAP-related npm packages, Intercom, and PyPI Lightning with CI/CD pivoting.</li><li><a href="https://docs.github.com/actions/security-guides/security-hardening-for-github-actions?learn=getting_started">GitHub Docs: secure use reference for Actions</a> — GitHub documents that pinning to full commit SHAs is the only immutable way to consume third-party actions.</li><li><a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-pypi">GitHub Docs: OpenID Connect in PyPI</a> — Shows how trusted publishing removes long-lived publish credentials from GitHub Actions workflows.</li></ul>
+      </section>
+    </main>
+  </body>
+</html>
